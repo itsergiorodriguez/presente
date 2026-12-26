@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import '../estilos/estilo.css';
+---
+<Base titulo="Presente" descripcion="Hoy es un regalo. Una flor que se abre con tu respiración, frases auténticas de grandes maestros y música tocada por personas.">
+<canvas id="lienzo" aria-hidden="true"></canvas>
+
+<section id="portada" aria-label="Portada" hidden>
+ <div id="ptexto" role="status"></div>
+ <button id="abrirlo" class="lleno" hidden>Abrirlo</button>
+ <button id="saltar">Saltear</button>
+</section>
+
+<header>
+ <button id="marca">Presente</button>
+ <nav id="secc" aria-label="Apartados"><button>Respirar</button><button>Frases</button><button>Música</button><button>Quietud</button><button>Viaje</button></nav>
+ <button id="sonar" aria-pressed="false">Poner música</button>
+ <button id="abrir">Créditos</button>
+</header>
+
+<main id="texto" class="inicio">
+ <h1 id="titulo">Presente</h1>
+ <div id="original" hidden></div>
+ <p id="parrafo">Una flor que se abre con tu respiración. Quedate un momento: no hay nada que hacer, solo respirar.</p>
+
+ <div id="llegada" class="fila"><button id="conMusica" class="lleno">Empezar con música</button><button id="sinMusica" class="vacio">Empezar en silencio</button></div>
+ <div id="abierta" class="fila" hidden><button id="aFrases" class="lleno">Seguir</button><button id="repetir" class="vacio">Respirar otra vez</button></div>
+
+ <div id="cita" hidden>
+  <div class="chips" id="elementos" role="group" aria-label="Elementos"></div>
+  <div class="fila"><button id="sigue" class="lleno">Siguiente</button><button id="previa" class="vacio">Anterior</button><svg id="florcita" viewBox="-50 -50 100 100" role="img" aria-label="Flor de frases leídas"></svg></div>
+ </div>
+
+ <div id="disco" hidden>
+  <div class="chips" id="grupos" role="group" aria-label="Tipo de música"></div>
+  <div id="lista"></div>
+ </div>
+
+ <div id="final" hidden>
+  <div class="fila"><label for="anio">Nací en</label><input id="anio" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1985"></div>
+  <div id="caja" hidden><div id="cuenta"></div><div>respiraciones desde entonces, más o menos. Y contando.</div></div>
+  <div class="fila"><button id="cinco" class="lleno">Cinco minutos</button><button id="otra" class="vacio">Volver a la flor</button></div>
+ </div>
+ <ul id="anclas" hidden><li>Antes de contestar un mensaje, un aliento.</li><li>Al abrir una puerta, un aliento.</li><li>Antes de levantarte de la mesa, un aliento.</li></ul>
+ <p id="firma" hidden>Una página de <a href="https://smr-dev.com.ar" target="_blank" rel="noopener">Sergio M. Rodríguez</a>, desarrollo web.</p>
+</main>
+
+<div id="compas" hidden><div id="palabra" role="status"></div><div id="apoyo"></div><button id="saltear" class="vacio">Saltear</button></div>
+
+<div id="lago" hidden><div id="estado" role="status"></div><div class="fila"><button id="denuevo" class="lleno" hidden>Quedarme otro rato</button><button id="salir" class="vacio">Salir</button></div></div>
+
+<nav id="riel" aria-label="Escenas del viaje" hidden></nav>
+
+<div id="pie" hidden>
+ <div id="guia">Mantené para inhalar</div>
+ <button id="soplo" aria-label="Mantené apretado para inhalar, soltá para exhalar">
+  <svg viewBox="0 0 84 84" fill="none" stroke="currentColor"><circle cx="42" cy="42" r="38" stroke-width="2" opacity=".35"/><circle id="arco" cx="42" cy="42" r="38" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 42 42)"/><circle id="bola" cx="42" cy="42" r="11" fill="currentColor" stroke="none"/></svg>
+ </button>
+ <button id="solo" aria-pressed="false">Que respire sola</button>
+</div>
+
+<section id="barra" aria-label="Reproductor" hidden>
+ <button id="toca" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor"><path id="icono" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+ <div id="suena"><b id="sTitulo"></b><span id="sQuien"></span></div>
+ <input id="avance" type="range" min="0" max="1000" value="0" aria-label="Avance de la pieza">
+ <button id="proxima" aria-label="Siguiente pieza"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l9 7-9 7zM16 5h3v14h-3z"/></svg></button>
+</section>
+
+<dialog id="creditos" aria-labelledby="ct">
+ <h2 id="ct">De dónde sale todo</h2>
+ <p>Una página de <a href="https://smr-dev.com.ar" target="_blank" rel="noopener">Sergio M. Rodríguez</a>, desarrollo web. <a href="https://wa.me/5492657620824" target="_blank" rel="noopener">WhatsApp 2657-620824</a>, it.sergiorodriguez@gmail.com.</p>
+ <details open><summary>Las frases</summary>
+  <p>Son fragmentos textuales, sin adaptar. Los de la Biblia siguen la Reina-Valera de 1909, con su ortografía. Samael Aun Weor se cita en su castellano original. Las demás están en su idioma, con una traducción propia al lado.</p>
+  <div id="refs"></div>
+ </details>
+ <details><summary>La música</summary>
+  <p>Todas son grabaciones de músicos, publicadas en Wikimedia Commons en dominio público o con licencia Creative Commons. No fueron modificadas.</p>
+  <div id="discos"></div>
+ </details>
+ <details><summary>El viaje del aire</summary>
+  <p><b>Los alvéolos.</b> 480 millones de promedio, con un rango de 274 a 790. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101476" target="_blank" rel="noopener">Ochs y otros, 2004</a>. La superficie va de unos 70 a 130 m² según el método.</p>
+  <p><b>El oxígeno del mar.</b> Cerca de la mitad de la producción mundial, y la vida marina consume una cantidad parecida. <a href="https://oceanservice.noaa.gov/facts/ocean-oxygen.html" target="_blank" rel="noopener">NOAA</a>.</p>
+  <p><b>La molécula de otro aliento.</b> Estimación clásica: medio litro de aire tiene unas 10²² moléculas y la atmósfera unas 10⁴⁴. <a href="https://www.sciencefocus.com/planet-earth/are-we-really-breathing-caesars-last-breath/" target="_blank" rel="noopener">BBC Science Focus</a>.</p>
+  <p><b>El aire contaminado.</b> <a href="https://www.who.int/news/item/04-04-2022-billions-of-people-still-breathe-unhealthy-air-new-who-data" target="_blank" rel="noopener">Organización Mundial de la Salud</a>.</p>
+  <p><b>Respirar lento.</b> Una revisión de 31 estudios encontró que, en promedio, respirar unas seis veces por minuto baja en el momento la presión sistólica. <a href="https://link.springer.com/article/10.1007/s12671-023-02294-2" target="_blank" rel="noopener">Mindfulness, 2024</a>.</p>
+  <p><b>Tu cuenta de respiraciones.</b> Usa 20.000 por día, un promedio adulto en reposo.</p>
+ </details>
+ <p>Respirá cómodo, sin forzar. Si te mareás, volvé a tu ritmo normal. Esto no reemplaza la atención médica.</p>
+ <button id="cerrar" class="lleno">Cerrar</button>
+</dialog>
+<script>import '../inicio.js';</script>
+</Base>

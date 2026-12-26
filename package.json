@@ -1,0 +1,20 @@
+{
+  "name": "presente",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hoy es un regalo. Una página para respirar, reflexionar y volver al presente.",
+  "author": "Sergio M. Rodríguez",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "musica": "node herramientas/traer-musica.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}

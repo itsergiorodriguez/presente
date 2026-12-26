@@ -1,0 +1,33 @@
+[
+  {
+    "id": "pasaje-1",
+    "titulo": "No hagas nada",
+    "texto": "Soltá el mouse o apoyá el teléfono. Si te movés, el agua se revuelve. Si te quedás quieto, se aclara sola."
+  },
+  {
+    "id": "pasaje-2",
+    "titulo": "En automático",
+    "texto": "Andamos apurados, de una cosa a la otra. ¿Cuántas cosas hiciste hoy sin estar ahí?"
+  },
+  {
+    "id": "pasaje-3",
+    "titulo": "Adentro y afuera",
+    "texto": "Queremos cambiar lo que nos pasa afuera, y casi nunca miramos lo que pasa adentro. Mirá el lago: revuelto, rompe el cielo. Quieto, lo muestra entero."
+  },
+  {
+    "id": "pasaje-4",
+    "titulo": "El espacio entre dos palabras",
+    "texto": "Entre una palabra y la otra hay un silencio. Entre un aliento y el otro, también. Buscalo ahora, sin forzar nada."
+  },
+  {
+    "id": "pasaje-5",
+    "titulo": "",
+    "texto": "",
+    "silencio": 60
+  },
+  {
+    "id": "pasaje-6",
+    "titulo": "Volviste",
+    "texto": "La quietud no quedó en esta página: va con vos. Para acordarte durante el día:"
+  }
+]

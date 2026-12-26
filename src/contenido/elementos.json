@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tierra",
+    "nombre": "Tierra",
+    "sentido": "Detenerte",
+    "pregunta": "¿Qué estás cargando hoy que ya podrías soltar?"
+  },
+  {
+    "id": "agua",
+    "nombre": "Agua",
+    "sentido": "Mirarte",
+    "pregunta": "Eso que tanto te molesta afuera, ¿qué te muestra de vos?"
+  },
+  {
+    "id": "fuego",
+    "nombre": "Fuego",
+    "sentido": "Despertar",
+    "pregunta": "¿Cuándo fue la última vez que estuviste de verdad despierto?"
+  },
+  {
+    "id": "aire",
+    "nombre": "Aire",
+    "sentido": "Vivir",
+    "pregunta": "Si tu vida es un regalo, ¿qué estás haciendo con él?"
+  }
+]

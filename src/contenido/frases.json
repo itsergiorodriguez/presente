@@ -1,0 +1,214 @@
+[
+  {
+    "id": "tierra-1",
+    "elemento": "tierra",
+    "texto": "Estad quietos, y conoced que yo soy Dios.",
+    "autor": "Salmo 46",
+    "fuente": "Salmos 46,10. Reina-Valera, 1909",
+    "enlace": "https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909/Salmos/46"
+  },
+  {
+    "id": "tierra-2",
+    "elemento": "tierra",
+    "texto": "Un viaje de mil li comienza bajo los pies.",
+    "original": "千里之行，始於足下",
+    "idioma": "zh",
+    "autor": "Lao Tse, sabio de la antigua China",
+    "fuente": "Tao Te Ching, 64",
+    "enlace": "https://zh.wikisource.org/wiki/%E9%81%93%E5%BE%B7%E7%B6%93_(%E7%8E%8B%E5%BC%BC%E6%9C%AC)"
+  },
+  {
+    "id": "tierra-3",
+    "elemento": "tierra",
+    "texto": "Mejor que mil palabras sin sentido es una sola con sentido, que al oírla trae paz.",
+    "original": "sahassam api ce vācā anatthapadasaṃhitā, ekaṃ atthapadaṃ seyyo yaṃ sutvā upasammati",
+    "idioma": "pi",
+    "autor": "Buda",
+    "fuente": "Dhammapada, 100",
+    "enlace": "https://www.accesstoinsight.org/ati/tipitaka/kn/dhp/dhp.08.budd.html"
+  },
+  {
+    "id": "tierra-4",
+    "elemento": "tierra",
+    "texto": "Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.",
+    "autor": "Jesús",
+    "fuente": "Mateo 6,34. Reina-Valera, 1909",
+    "enlace": "https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909/Mateo/6"
+  },
+  {
+    "id": "tierra-5",
+    "elemento": "tierra",
+    "texto": "A la hora que quieras, podés retirarte a tu interior.",
+    "original": "ἧς ἂν ὥρας ἐθελήσῃς, εἰς ἑαυτὸν ἀναχωρεῖν",
+    "idioma": "el",
+    "autor": "Marco Aurelio, emperador y filósofo",
+    "fuente": "Meditaciones, IV, 3",
+    "enlace": "https://el.wikisource.org/wiki/%CE%A4%CE%B1_%CE%B5%CE%B9%CF%82_%CE%B5%CE%B1%CF%85%CF%84%CF%8C%CE%BD/4"
+  },
+  {
+    "id": "agua-1",
+    "elemento": "agua",
+    "texto": "¿Quién puede, quedándose quieto, aclarar poco a poco lo turbio?",
+    "original": "孰能濁以靜之徐清",
+    "idioma": "zh",
+    "autor": "Lao Tse",
+    "fuente": "Tao Te Ching, 15",
+    "enlace": "https://zh.wikisource.org/wiki/%E9%81%93%E5%BE%B7%E7%B6%93_(%E7%8E%8B%E5%BC%BC%E6%9C%AC)"
+  },
+  {
+    "id": "agua-2",
+    "elemento": "agua",
+    "texto": "Lo exterior es el reflejo de lo interior.",
+    "autor": "Samael Aun Weor, maestro gnóstico",
+    "fuente": "Psicología Revolucionaria, capítulo 1",
+    "enlace": "https://gnosticlibrary.org/es/authors/samael-aun-weor/books/revolutionary-psychology/"
+  },
+  {
+    "id": "agua-3",
+    "elemento": "agua",
+    "texto": "Y ¿por qué miras la mota que está en el ojo de tu hermano, y no echas de ver la viga que está en tu ojo?",
+    "autor": "Jesús",
+    "fuente": "Mateo 7,3. Reina-Valera, 1909",
+    "enlace": "https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909/Mateo/7"
+  },
+  {
+    "id": "agua-4",
+    "elemento": "agua",
+    "texto": "Saber es conocer el saber; saber es conocerte a vos mismo.",
+    "original": "İlim ilim bilmektir, ilim kendin bilmektir",
+    "idioma": "tr",
+    "autor": "Yunus Emre, poeta sufí de Anatolia",
+    "fuente": "Diván, siglo XIII",
+    "enlace": "https://mail.poetry-chaikhana.com/Poets/E/EmreYunus/Knowledgesho/index.html"
+  },
+  {
+    "id": "agua-5",
+    "elemento": "agua",
+    "texto": "El cielo estrellado sobre mí y la ley moral dentro de mí.",
+    "original": "der bestirnte Himmel über mir und das moralische Gesetz in mir",
+    "idioma": "de",
+    "autor": "Immanuel Kant, filósofo",
+    "fuente": "Crítica de la razón práctica, conclusión, 1788",
+    "enlace": "https://www.taylorfrancis.com/chapters/mono/10.4324/9780203537480-2/materialism-transcends-karl-popper-john-eccles"
+  },
+  {
+    "id": "agua-6",
+    "elemento": "agua",
+    "texto": "He aquí el reino de Dios entre vosotros está.",
+    "autor": "Jesús",
+    "fuente": "Lucas 17,21. Reina-Valera, 1909",
+    "enlace": "https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909/Lucas/17"
+  },
+  {
+    "id": "fuego-1",
+    "elemento": "fuego",
+    "texto": "No se recuerdan a sí mismos.",
+    "original": "you do not remember yourselves",
+    "idioma": "en",
+    "autor": "G. I. Gurdjieff, maestro del recuerdo de sí",
+    "fuente": "Contado por P. D. Ouspensky en Fragmentos de una enseñanza desconocida, capítulo 7",
+    "enlace": "https://journalgurdjieffstudies.substack.com/p/fragments-chapter-7-pp116-20-reading"
+  },
+  {
+    "id": "fuego-2",
+    "elemento": "fuego",
+    "texto": "Es urgente que sepamos que la humanidad vive con la conciencia dormida.",
+    "autor": "Samael Aun Weor",
+    "fuente": "El despertar del hombre, capítulo 2",
+    "enlace": "https://samaelgnosis.net/libros/htm/despertar_hombre/capitulo_02.htm"
+  },
+  {
+    "id": "fuego-3",
+    "elemento": "fuego",
+    "texto": "La atención es el camino de lo que no muere; la distracción, el camino de la muerte.",
+    "original": "appamādo amatapadaṃ, pamādo maccuno padaṃ",
+    "idioma": "pi",
+    "autor": "Buda",
+    "fuente": "Dhammapada, 21",
+    "enlace": "https://ccbs.ntu.edu.tw/lesson/pali/reading/gatha21.htm"
+  },
+  {
+    "id": "fuego-4",
+    "elemento": "fuego",
+    "texto": "Y las cosas que á vosotros digo, á todos las digo: Velad.",
+    "autor": "Jesús",
+    "fuente": "Marcos 13,37. Reina-Valera, 1909",
+    "enlace": "https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909/Marcos/13"
+  },
+  {
+    "id": "fuego-5",
+    "elemento": "fuego",
+    "texto": "Apunta directo al corazón del hombre: ve tu naturaleza y sé Buda.",
+    "original": "直指人心，見性成佛",
+    "idioma": "zh",
+    "autor": "Bodhidharma, el monje que llevó el zen de la India a China",
+    "fuente": "Atribuido por la tradición zen",
+    "enlace": "https://zh.wikisource.org/wiki/%E4%BD%9B%E5%AD%B8%E5%A4%A7%E8%BE%AD%E5%85%B8/%E8%A6%8B%E6%80%A7"
+  },
+  {
+    "id": "aire-1",
+    "elemento": "aire",
+    "texto": "Conciencia en el aliento.",
+    "original": "هوش در دم",
+    "idioma": "fa",
+    "autor": "Maestros sufíes naqshbandi",
+    "fuente": "Primer principio de su camino",
+    "enlace": "https://naqshbandi.org/?p=1798"
+  },
+  {
+    "id": "aire-2",
+    "elemento": "aire",
+    "texto": "Quien quedó lejos de su origen vuelve a buscar el tiempo de su unión.",
+    "original": "هر کسی کو دور ماند از اصل خویش، باز جوید روزگار وصل خویش",
+    "idioma": "fa",
+    "autor": "Rumi, poeta sufí",
+    "fuente": "Masnavi, El canto de la caña",
+    "enlace": "https://fa.wikisource.org/wiki/%D9%85%D8%AB%D9%86%D9%88%DB%8C_%D9%85%D8%B9%D9%86%D9%88%DB%8C/%D9%86%DB%8C%E2%80%8C%D9%86%D8%A7%D9%85%D9%87"
+  },
+  {
+    "id": "aire-3",
+    "elemento": "aire",
+    "texto": "Aprender el camino del Buda es aprenderse a uno mismo. Aprenderse a uno mismo es olvidarse de uno mismo.",
+    "original": "仏道をならふといふは自己をならふ也、自己をならふといふは自己をわするるなり",
+    "idioma": "ja",
+    "autor": "Dogen, el monje que llevó el zen Soto de China a Japón",
+    "fuente": "Shobogenzo, Genjokoan, 1233",
+    "enlace": "https://tricycle.org/article/dogen-genjokoan/"
+  },
+  {
+    "id": "aire-4",
+    "elemento": "aire",
+    "texto": "Si cada individuo cambia, la masa cambiará inevitablemente.",
+    "autor": "Samael Aun Weor",
+    "fuente": "El Cristo Social, capítulo 1, 1964",
+    "enlace": "https://gnosis-samaelaunweor.org/libros/el-cristo-social/"
+  },
+  {
+    "id": "aire-5",
+    "elemento": "aire",
+    "texto": "Cada día es un buen día.",
+    "original": "日日是好日",
+    "idioma": "zh",
+    "autor": "Yunmen, maestro zen",
+    "fuente": "Registro del Acantilado Azul, caso 6",
+    "enlace": "https://zh.wikisource.org/wiki/%E7%A2%A7%E5%B7%96%E9%8C%84/%E5%8D%B7%E7%AC%AC%E4%B8%80"
+  },
+  {
+    "id": "aire-6",
+    "elemento": "aire",
+    "texto": "¡Qué felices vivimos, sin odio entre los que odian!",
+    "original": "susukhaṃ vata jīvāma verinesu averino",
+    "idioma": "pi",
+    "autor": "Buda",
+    "fuente": "Dhammapada, 197",
+    "enlace": "https://ancient-buddhist-texts.net/Texts-and-Translations/Dhammapada/15-Happiness.htm"
+  },
+  {
+    "id": "aire-7",
+    "elemento": "aire",
+    "texto": "Yo he venido para que tengan vida, y para que la tengan en abundancia.",
+    "autor": "Jesús",
+    "fuente": "Juan 10,10. Reina-Valera, 1909",
+    "enlace": "https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909/Juan/10"
+  }
+]

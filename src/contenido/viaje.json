@@ -1,0 +1,56 @@
+[
+  {
+    "id": "pulmones",
+    "nombre": "Pulmones",
+    "titulo": "Medio litro de aire baja por un árbol",
+    "texto": "Eso es una respiración tranquila. El aire se reparte por ramas cada vez más finas, y así unas 20.000 veces por día, casi siempre sin que te enteres."
+  },
+  {
+    "id": "alveolos",
+    "nombre": "Alvéolos",
+    "titulo": "480 millones de burbujas",
+    "texto": "En la punta de cada rama hay alvéolos, globitos de una fracción de milímetro. Extendidos sobre el piso cubrirían entre 70 y 130 metros cuadrados: un departamento entero, plegado en tu pecho."
+  },
+  {
+    "id": "sangre",
+    "nombre": "Sangre",
+    "titulo": "El aire se hace sangre",
+    "texto": "El oxígeno cruza una pared finísima y se sube a un glóbulo rojo. En más o menos un minuto, esa sangre ya puede haber dado la vuelta completa a tu cuerpo."
+  },
+  {
+    "id": "arbol",
+    "nombre": "Árbol",
+    "titulo": "Da vuelta un pulmón y aparece un árbol",
+    "texto": "Son las mismas ramas de recién, cabeza abajo. Las dos formas se dividen para tocar todo el aire posible. Vos soltás el dióxido de carbono que él usa, y él suelta el oxígeno que usás vos."
+  },
+  {
+    "id": "oceano",
+    "nombre": "Océano",
+    "titulo": "La mitad viene del mar",
+    "texto": "Cerca de la mitad del oxígeno que se produce en la Tierra lo hace el océano, sobre todo el plancton: seres que casi no se ven. Y el mar vuelve a usar una cantidad parecida. Todo depende de ese equilibrio."
+  },
+  {
+    "id": "planeta",
+    "nombre": "Planeta",
+    "titulo": "Más fino que la cáscara de una manzana",
+    "texto": "Si la Tierra fuera una manzana, casi todo el aire cabría en una película más delgada que su piel. Ahí adentro vive todo lo que conocemos."
+  },
+  {
+    "id": "todos",
+    "nombre": "Todos",
+    "titulo": "Ya respiraste a todos",
+    "texto": "En cada aliento entra, en promedio, cerca de una molécula de cualquier aliento que alguien soltó hace siglos. De Julio César, de tu tatarabuela, de una persona que nunca vas a conocer."
+  },
+  {
+    "id": "hoy",
+    "nombre": "Hoy",
+    "titulo": "Cuidar el aire es cuidarnos",
+    "texto": "El 99 % de la humanidad respira aire que supera los límites de la OMS. Se puede mejorar, y en casa ya ayuda ventilar todos los días, no quemar hojas ni basura y revisar que la estufa haga llama azul."
+  },
+  {
+    "id": "vos",
+    "nombre": "Vos",
+    "titulo": "Esta flor la respiraste vos",
+    "texto": ""
+  }
+]

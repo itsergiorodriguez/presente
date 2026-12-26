@@ -1,0 +1,24 @@
+/* Reglas de los contenidos. Si una frase no tiene fuente, la página no se publica. */
+import { defineCollection } from 'astro:content';
+import { file } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const elemento = z.enum(['tierra', 'agua', 'fuego', 'aire']);
+const coleccion = (nombre: string, schema: any) =>
+  defineCollection({ loader: file(`src/contenido/${nombre}.json`), schema });
+
+export const collections = {
+  elementos: coleccion('elementos', z.object({ id: elemento, nombre: z.string(), sentido: z.string(), pregunta: z.string().refine((t) => t.includes('¿') && t.endsWith('?'), 'Tiene que ser una pregunta') })),
+  frases: coleccion('frases', z.object({
+    id: z.string(), elemento, texto: z.string().min(3).max(220), autor: z.string().min(3),
+    fuente: z.string().min(4), enlace: z.string().url(),
+    original: z.string().optional(), idioma: z.enum(['zh', 'ja', 'fa', 'el', 'pi', 'tr', 'en', 'de']).optional(),
+  }).refine((f) => !f.original === !f.idioma, 'El texto original necesita su idioma')),
+  musica: coleccion('musica', z.object({
+    id: z.string(), grupo: z.enum(['piano', 'cuerdas', 'orquesta', 'oriente']), titulo: z.string(), autor: z.string(),
+    interprete: z.string().min(3), segundos: z.number().positive(), licencia: z.string().min(3),
+    archivo: z.string().url(), src: z.string(), ganancia: z.number().min(0.1).max(3),
+  })),
+  viaje: coleccion('viaje', z.object({ id: z.string(), nombre: z.string(), titulo: z.string(), texto: z.string() })),
+  quietud: coleccion('quietud', z.object({ id: z.string(), titulo: z.string(), texto: z.string(), silencio: z.number().optional() })),
+};
