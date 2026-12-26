@@ -1,15 +1,12 @@
 import {S} from '../estado.js';
 import {$,TAU,raiz} from '../util.js';
-import {musica} from '../sonido.js';
 import {ir} from '../apartados/navegacion.js';
 import {TIE} from '../escena/escenas.js';
 /* ---------- LA BIENVENIDA: cuatro alientos con la flor ---------- */
 export const APOYO=['La flor se abre con vos.','Soltá los hombros.','No hay apuro.','Ya estás acá.'];
 export function empezar4(){S.guiado=1;S.tg=-1.2;$('texto').hidden=true;$('compas').hidden=false;$('palabra').textContent='';$('apoyo').textContent=''}
-export function abierta(){S.guiado=0;S.abre=1;$('compas').hidden=true;$('texto').hidden=false;$('texto').className='';$('llegada').hidden=true;$('abierta').hidden=false;
- $('titulo').textContent='Vos también te abrís así';$('parrafo').textContent='Despacio, de adentro hacia afuera. Ahora podés recorrer los cuatro elementos, con las palabras de quienes buscaron despertar antes que nosotros.'}
-$('conMusica').onclick=()=>{musica.empezar();empezar4()};
-$('sinMusica').onclick=empezar4;
+export function abierta(){S.guiado=0;S.abre=1;$('compas').hidden=true;$('texto').hidden=false;$('texto').className='';$('abierta').hidden=false;
+ $('titulo').textContent='Vos también te abrís así';$('parrafo').textContent='Despacio, de adentro hacia afuera. Si querés seguir, te esperan las palabras de quienes buscaron despertar antes que nosotros.'}
 $('saltear').onclick=abierta;
 $('repetir').onclick=empezar4;
 $('aFrases').onclick=()=>ir(TIE);

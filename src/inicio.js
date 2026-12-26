@@ -1,20 +1,21 @@
 import {gl,dibujar,medir,armar,lienzo,subir} from './escena/motor.js';
 import {S,ptrS,ptr} from './estado.js';
-import {QUI,enViaje,ULT,FLOR,AYER,MUS,ESCENAS,enFrases,TIE,REGALO} from './escena/escenas.js';
+import {QUI,enViaje,ULT,FLOR,AYER,MUS,enFrases,TIE,REGALO} from './escena/escenas.js';
 import {$,calma} from './util.js';
-import {contar,respirar} from './apartados/viaje.js';
+import {contar,respirar,terminar} from './apartados/viaje.js';
 import {lago} from './apartados/quietud.js';
 import {flor} from './apartados/bienvenida.js';
 import {portada,cuadroPortada} from './apartados/portada.js';
 import {musica} from './sonido.js';
 import {FRASES} from './datos.js';
-import {pintarTexto,ir} from './apartados/navegacion.js';
+import {pintarTexto,ir,destinoDe} from './apartados/navegacion.js';
 import {calentar} from './escena/formas.js';
 /* Los apartados se registran solos al importarse. Para sumar uno nuevo: crear su módulo e importarlo acá. */
 import './apartados/navegacion.js';
 import './apartados/portada.js';
 import './apartados/bienvenida.js';
 import './apartados/frases.js';
+import './apartados/lecturas.js';
 import './apartados/quietud.js';
 import './apartados/viaje.js';
 import './entrada.js';
@@ -23,7 +24,7 @@ export const MODOS=[[3,5,1],[2,7,-1],[4,6,1],[3,8,-1],[5,7,1],[1,6,1],[4,9,-1],[
 export let guiaPrev='';
 export function interfaz(){
  let op=S.cambio?Math.min(1,Math.max(0,(.62-S.v)/.4)):Math.max(0,1-Math.max(0,S.v-.06)*2.6);if(S.esc==QUI)op*=S.verQ;
- $('texto').style.opacity=op;$('texto').style.visibility=op<.02?'hidden':'';$('compas').style.opacity=op;
+ $('texto').style.opacity=op;$('texto').style.visibility=op<.02?'hidden':'';$('compas').style.opacity=op;$('lectura').style.opacity=op;$('lectura').style.visibility=op<.02?'hidden':'';
  if(!enViaje(S.esc))return;
  $('arco').setAttribute('stroke-dasharray',(S.v*100).toFixed(1)+' 100');$('arco').style.opacity=S.v>0?1:0;$('bola').setAttribute('r',(11+S.v*20).toFixed(1));
  const activo=S.aprieta||S.destino!=null&&!S.cambio;
@@ -42,15 +43,16 @@ export function cuadro(t){
   /* si el equipo va justo, baja la cantidad de partículas sin cambiar la forma */
   if(real>.028&&real<.5)lento++;else lento=Math.max(0,lento-.5);if(lento>45&&S.cuantos>28000){S.cuantos=Math.floor(S.cuantos*.75);lento=0}}}
 medir();
-export const ini=()=>{const i=ESCENAS.findIndex(e=>e.id==location.hash.slice(1));return i<0?0:Math.min(i,MUS)};
-export const conPortada=!ESCENAS.some(e=>e.id==location.hash.slice(1));
+export const entradaDirecta=destinoDe(location.hash);
+export const conPortada=!entradaDirecta;
 if(gl){armar();lienzo.addEventListener('webglcontextlost',e=>e.preventDefault());lienzo.addEventListener('webglcontextrestored',()=>{armar();subir(S.esc)})}
 else document.body.style.background='linear-gradient(#a9e0ea,#ffe6cf)';
 /* las palabras de la portada se dibujan con Alegreya: se espera la letra, como mucho 2 segundos */
 if(conPortada&&gl)await Promise.race([document.fonts.load('700 100px Alegreya','Ayer Mañana'),new Promise(r=>setTimeout(r,2000))]).catch(()=>{});
-S.esc=S.de=ini();
-if(enFrases(S.esc))S.cual=FRASES.findIndex(f=>f.e==S.esc-TIE);
+{const d=entradaDirecta||{i:FLOR,vista:'inicio'};S.esc=S.de=d.i;S.vista=d.vista;S.lectura=d.lectura||''}
+if(S.vista=='frases'&&enFrases(S.esc))S.cual=FRASES.findIndex(f=>f.e==S.esc-TIE);
 if(conPortada&&gl){S.esc=S.de=calma?REGALO:AYER;cuadroPortada(S.esc);S.de=S.esc}else{subir(S.esc);pintarTexto()}
-addEventListener('hashchange',()=>{if(ini()!=S.esc)ir(ini())});
+/* el botón Atrás del navegador vuelve al apartado anterior */
+addEventListener('popstate',()=>{if(S.libre)terminar();const d=destinoDe(location.hash)||{i:FLOR,vista:'inicio'};ir(d.i,d.vista,d.lectura)});
 if(gl)calentar();
 requestAnimationFrame(t=>{prev=t;cuadro(t)});

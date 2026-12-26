@@ -33,9 +33,13 @@ export const S={
  modo:[3,5,1],
  guiado:0,
  tg:0,
- cual:0
+ cual:0,
+ vista:'portada',
+ sigVista:null,
+ lectura:''
 };
 /* ---------- ESTADO ---------- */
 
+/* vista: qué apartado se está mostrando sobre la escena · sigVista: el que sigue al terminar el cambio */
 /* guiado: segundos de la bienvenida · cual: frase actual */
 export const ptr=[9,9],ptrS=[9,9],leidas=new Set();

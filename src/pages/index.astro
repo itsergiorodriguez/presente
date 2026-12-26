@@ -1,8 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../estilos/estilo.css';
+import { getCollection, render } from 'astro:content';
+const TEMAS = { ensenanzas: 'Enseñanzas', respiracion: 'Respiración', energia: 'Energía y vibración' };
+const lecturas = await Promise.all((await getCollection('lecturas')).sort((a, b) => a.data.orden - b.data.orden).map(async (l) => ({
+  id: l.id, ...l.data, Texto: (await render(l)).Content,
+})));
 ---
-<Base titulo="Presente" descripcion="Hoy es un regalo. Una flor que se abre con tu respiración, frases auténticas de grandes maestros y música tocada por personas.">
+<Base titulo="Presente" descripcion="Hoy es un regalo. Una flor que se abre con tu respiración, frases y lecturas para reflexionar, y música tocada por personas.">
 <canvas id="lienzo" aria-hidden="true"></canvas>
 
 <section id="portada" aria-label="Portada" hidden>
@@ -13,27 +18,46 @@ import '../estilos/estilo.css';
 
 <header>
  <button id="marca">Presente</button>
- <nav id="secc" aria-label="Apartados"><button>Respirar</button><button>Frases</button><button>Música</button><button>Quietud</button><button>Viaje</button></nav>
+ <nav id="secc" aria-label="Apartados"><button>Respirar</button><button>Reflexionar</button><button>Escuchar</button></nav>
  <button id="sonar" aria-pressed="false">Poner música</button>
- <button id="abrir">Créditos</button>
 </header>
 
 <main id="texto" class="inicio">
  <h1 id="titulo">Presente</h1>
  <div id="original" hidden></div>
- <p id="parrafo">Una flor que se abre con tu respiración. Quedate un momento: no hay nada que hacer, solo respirar.</p>
+ <p id="parrafo">Frená un momento. ¿Qué necesitás ahora?</p>
 
- <div id="llegada" class="fila"><button id="conMusica" class="lleno">Empezar con música</button><button id="sinMusica" class="vacio">Empezar en silencio</button></div>
- <div id="abierta" class="fila" hidden><button id="aFrases" class="lleno">Seguir</button><button id="repetir" class="vacio">Respirar otra vez</button></div>
+ <div id="puertas" class="lista-puertas">
+  <button data-ir="respirar"><b>Respirar</b><span>Volver al cuerpo, de a poco</span></button>
+  <button data-ir="reflexionar"><b>Reflexionar</b><span>Frases, lecturas y preguntas</span></button>
+  <button data-ir="escuchar"><b>Escuchar</b><span>Música tocada por personas</span></button>
+  <button id="abrir">Sobre esta página</button>
+ </div>
+ <div id="practicas" class="lista-puertas" hidden>
+  <button data-ir="flor"><b>La flor</b><span>40 segundos, cuatro alientos</span></button>
+  <button data-ir="viaje"><b>El viaje del aire</b><span>De tus pulmones al planeta</span></button>
+  <button data-ir="quietud"><b>La quietud</b><span>Unos tres minutos sin hacer nada</span></button>
+ </div>
+ <div id="caminos" class="lista-puertas" hidden>
+  <button data-ir="frases"><b>Frases</b><span>Por la tierra, el agua, el fuego y el aire</span></button>
+  <button data-ir="lecturas"><b>Lecturas</b><span>Enseñanzas para leer despacio</span></button>
+  <button data-ir="pregunta"><b>Una pregunta</b><span>Para llevarte puesta</span></button>
+ </div>
+ <div id="abierta" class="fila" hidden><button id="aFrases" class="lleno">Leer una frase</button><button id="repetir" class="vacio">Respirar otra vez</button></div>
 
  <div id="cita" hidden>
   <div class="chips" id="elementos" role="group" aria-label="Elementos"></div>
   <div class="fila"><button id="sigue" class="lleno">Siguiente</button><button id="previa" class="vacio">Anterior</button><svg id="florcita" viewBox="-50 -50 100 100" role="img" aria-label="Flor de frases leídas"></svg></div>
  </div>
 
+ <div id="estante" hidden>
+  <div class="chips" id="temas" role="group" aria-label="Temas"><button aria-pressed="true">Todas</button>{Object.entries(TEMAS).map(([t, n]) => <button data-t={t} aria-pressed="false">{n}</button>)}</div>
+  <div id="estanteLista" class="renglones">{lecturas.map((l) => <button class="tema" data-id={l.id} data-t={l.tema}><b>{l.titulo}</b><span>{l.bajada}</span></button>)}</div>
+ </div>
+
  <div id="disco" hidden>
   <div class="chips" id="grupos" role="group" aria-label="Tipo de música"></div>
-  <div id="lista"></div>
+  <div id="lista" class="renglones"></div>
  </div>
 
  <div id="final" hidden>
@@ -44,6 +68,19 @@ import '../estilos/estilo.css';
  <ul id="anclas" hidden><li>Antes de contestar un mensaje, un aliento.</li><li>Al abrir una puerta, un aliento.</li><li>Antes de levantarte de la mesa, un aliento.</li></ul>
  <p id="firma" hidden>Una página de <a href="https://smr-dev.com.ar" target="_blank" rel="noopener">Sergio M. Rodríguez</a>, desarrollo web.</p>
 </main>
+
+<section id="lectura" tabindex="-1" aria-label="Lectura" hidden>
+ {lecturas.map(({ Texto, ...l }) => (
+  <article data-id={l.id} data-elemento={l.elemento} data-titulo={l.titulo} hidden>
+   <h1>{l.titulo}</h1>
+   <p class="bajada">{l.bajada}</p>
+   <div class="cuerpo"><Texto /></div>
+   <p class="fuente">{l.autor && <b>{l.autor}. </b>}<a href={l.enlace} target="_blank" rel="noopener">{l.fuente}</a></p>
+   <p class="llevar">{l.pregunta}</p>
+  </article>
+ ))}
+ <div class="fila"><button id="otraLectura" class="lleno"></button><button id="compartir" class="vacio">Compartir</button><button id="volverLecturas" class="suelto">Todas las lecturas</button></div>
+</section>
 
 <div id="compas" hidden><div id="palabra" role="status"></div><div id="apoyo"></div><button id="saltear" class="vacio">Saltear</button></div>
 
@@ -67,11 +104,16 @@ import '../estilos/estilo.css';
 </section>
 
 <dialog id="creditos" aria-labelledby="ct">
- <h2 id="ct">De dónde sale todo</h2>
+ <h2 id="ct">Sobre esta página</h2>
+ <p>Un lugar para frenar: respirar, leer algo que te haga pensar y escuchar música. No pide datos ni registro.</p>
  <p>Una página de <a href="https://smr-dev.com.ar" target="_blank" rel="noopener">Sergio M. Rodríguez</a>, desarrollo web. <a href="https://wa.me/5492657620824" target="_blank" rel="noopener">WhatsApp 2657-620824</a>, it.sergiorodriguez@gmail.com.</p>
- <details open><summary>Las frases</summary>
+ <details><summary>Las frases</summary>
   <p>Son fragmentos textuales, sin adaptar. Los de la Biblia siguen la Reina-Valera de 1909, con su ortografía. Samael Aun Weor se cita en su castellano original. Las demás están en su idioma, con una traducción propia al lado.</p>
   <div id="refs"></div>
+ </details>
+ <details><summary>Las lecturas</summary>
+  <p>Los textos de otros autores llevan su nombre y se citan sin cambios, salvo la traducción cuando se aclara. Los demás fueron escritos para esta página.</p>
+  {lecturas.map((l) => <p><b>{l.titulo}.</b> {l.autor && `${l.autor}. `}<a href={l.enlace} target="_blank" rel="noopener">{l.fuente}</a>.</p>)}
  </details>
  <details><summary>La música</summary>
   <p>Todas son grabaciones de músicos, publicadas en Wikimedia Commons en dominio público o con licencia Creative Commons. No fueron modificadas.</p>

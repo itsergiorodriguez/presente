@@ -25,18 +25,19 @@ Una página para respirar, reflexionar y volver a uno mismo.
 
 ```
 src/
-  contenido/     ← los textos: frases, preguntas, música, viaje, quietud
+  contenido/     ← los textos: frases, lecturas, preguntas, música, viaje, quietud
   content.config.ts   reglas: ninguna frase se publica sin su fuente
   escena/        el motor visual
     escenas.js      colores y movimiento de cada escena
     formas.js       cómo se arma cada figura
     sombreadores.js cómo se mueve
-  apartados/     lo que hace cada solapa
+  apartados/     lo que hace cada parte
+    navegacion.js   las tres puertas: Respirar, Reflexionar y Escuchar
   layouts/       base común de todas las páginas
   pages/         las direcciones del sitio
 ```
 
-**Para agregar una frase** se edita `src/contenido/frases.json`. **Para cambiar una pregunta**, `src/contenido/elementos.json`. No hace falta tocar el código.
+**Para agregar una lectura** se copia `src/contenido/lecturas/_plantilla.md` con otro nombre, sin el guion bajo, y se completa. Aparece sola en la lista. **Para agregar una frase** se edita `src/contenido/frases.json`. **Para cambiar una pregunta**, `src/contenido/elementos.json`. No hace falta tocar el código.
 
 ## Comandos
 

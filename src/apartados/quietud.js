@@ -18,5 +18,5 @@ export function lago(dt){
  if(!fin&&S.tp>dur+1.4)pasaje(S.pas+1);
  const m=fin?(S.veces?'El agua se movió '+(S.veces==1?'una vez':S.veces+' veces')+'. Darse cuenta ya es la práctica.':'El agua no se movió ni una vez.'):S.agita>.35?(S.veces?'Se movió el agua. No pasa nada: volvé.':'El agua está revuelta'):sil?(S.tp<dur?'Un minuto sin palabras':''):'';
  if($('estado').textContent!=m)$('estado').textContent=m}
-$('salir').onclick=()=>ir(FLOR);
+$('salir').onclick=()=>ir(FLOR,'respirar');
 $('denuevo').onclick=()=>{S.veces=0;S.agita=.6;pasaje(PASAJES.length-2)};

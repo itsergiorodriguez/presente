@@ -8,7 +8,7 @@ export const guardar=a=>{if(a.length>4)alientos.push({d:a.length,w:Array.from({l
 export function verAuto(){$('solo').setAttribute('aria-pressed',S.auto||!!S.libre);$('solo').textContent=S.libre?'Terminar':S.auto?'Respirar yo':'Que respire sola'}
 $('solo').onclick=()=>{if(S.libre)return terminar();S.auto=!S.auto;S.espera=0;verAuto()};
 $('cinco').onclick=()=>{S.libre=300;S.espera=1.5;document.body.classList.add('quieto');verAuto()};
-$('otra').onclick=()=>{alientos.length=0;ir(FLOR)};
+$('otra').onclick=()=>{alientos.length=0;ir(FLOR,'respirar')};
 export function terminar(){S.libre=0;S.aprieta=false;document.body.classList.remove('quieto');verAuto();if(S.esc!=ULT)ir(ULT)}
 export function respirar(dt){
  const antes=S.v;let sube=S.aprieta;
