@@ -1,0 +1,55 @@
+[
+  {
+    "id": "cinco-vocales",
+    "nombre": "Las cinco vocales",
+    "resumen": "2 minutos, con tu voz",
+    "como": "Entrá el aire por la nariz. Al soltarlo por la boca, dejá sonar una vocal larga y suave hasta que se termine sola. Sentí en qué parte del cuerpo vibra.",
+    "cita": "Cada vocal iba precedida de una inhalación y que sólo resonaba al exhalar.",
+    "autor": "Samael Aun Weor",
+    "fuente": "Las Tres Montañas, capítulo 5",
+    "vueltas": 2,
+    "pasos": [
+      { "palabra": "Inhalá", "apoyo": "Por la nariz. Viene la I.", "segundos": 4, "aire": "entra" },
+      { "palabra": "Iiiii", "apoyo": "Llevala al entrecejo.", "segundos": 8, "aire": "sale" },
+      { "palabra": "Inhalá", "apoyo": "Por la nariz. Viene la E.", "segundos": 4, "aire": "entra" },
+      { "palabra": "Eeeee", "apoyo": "Llevala a la garganta.", "segundos": 8, "aire": "sale" },
+      { "palabra": "Inhalá", "apoyo": "Por la nariz. Viene la O.", "segundos": 4, "aire": "entra" },
+      { "palabra": "Ooooo", "apoyo": "Llevala al corazón.", "segundos": 8, "aire": "sale" },
+      { "palabra": "Inhalá", "apoyo": "Por la nariz. Viene la U.", "segundos": 4, "aire": "entra" },
+      { "palabra": "Uuuuu", "apoyo": "Llevala al vientre.", "segundos": 8, "aire": "sale" },
+      { "palabra": "Inhalá", "apoyo": "Por la nariz. Viene la A.", "segundos": 4, "aire": "entra" },
+      { "palabra": "Aaaaa", "apoyo": "Llevala a los pulmones.", "segundos": 8, "aire": "sale" }
+    ]
+  },
+  {
+    "id": "respiracion-alterna",
+    "nombre": "Una fosa y la otra",
+    "resumen": "2 minutos, para aquietarte",
+    "como": "Sentate con la espalda derecha. Vas a tapar una fosa de la nariz por vez, con el pulgar y el índice, muy despacio.",
+    "cita": "Prana es energía universal, es vida, es luz, es alegría.",
+    "autor": "Samael Aun Weor",
+    "fuente": "El Libro Amarillo, capítulo 8",
+    "nota": "Esta es una versión sencilla. El ejercicio original también retiene el aire y suma palabras sagradas y oración.",
+    "vueltas": 6,
+    "pasos": [
+      { "palabra": "Inhalá", "apoyo": "Tapá la derecha. Entra por la izquierda.", "segundos": 4, "aire": "entra" },
+      { "palabra": "Exhalá", "apoyo": "Tapá la izquierda. Sale por la derecha.", "segundos": 6, "aire": "sale" },
+      { "palabra": "Inhalá", "apoyo": "Seguí igual. Entra por la derecha.", "segundos": 4, "aire": "entra" },
+      { "palabra": "Exhalá", "apoyo": "Tapá la derecha. Sale por la izquierda.", "segundos": 6, "aire": "sale" }
+    ]
+  },
+  {
+    "id": "abrir-los-brazos",
+    "nombre": "Abrir los brazos",
+    "resumen": "1 minuto, recostado",
+    "como": "Recostate boca arriba y aflojá el cuerpo. Cuando entra el aire, abrís brazos y piernas. Cuando sale, los cerrás. Imaginá que lo que entra es luz.",
+    "cita": "Hay que inhalar el aire cinco veces y exhalarlo otras cinco.",
+    "autor": "Samael Aun Weor",
+    "fuente": "Tratado Esotérico de Astrología Hermética, capítulo 3",
+    "vueltas": 5,
+    "pasos": [
+      { "palabra": "Abrí", "apoyo": "Entra la luz en tus pulmones.", "segundos": 5, "aire": "entra" },
+      { "palabra": "Cerrá", "apoyo": "Soltá el aire sin apuro.", "segundos": 7, "aire": "sale" }
+    ]
+  }
+]

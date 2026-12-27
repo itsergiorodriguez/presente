@@ -2,7 +2,7 @@
 export const VS=`#version 300 es
 precision highp float;
 layout(location=0) in vec4 a;layout(location=1) in vec4 r;
-uniform vec3 uMo;uniform float uDis,uDir,uAb,uNiv,uAg,uPul,uL,uT,uV,uAsp,uPx,uSp,uEsc,uTam,uA,uVer;uniform int uM;uniform vec2 uOff,uPtr;uniform vec3 uRot,uC0,uC1,uC2;
+uniform vec3 uMo,uPu;uniform vec2 uEnt;uniform float uDis,uDir,uAb,uNiv,uAg,uPul,uL,uT,uV,uAsp,uPx,uSp,uEsc,uTam,uA,uVer;uniform int uM;uniform vec2 uOff,uPtr;uniform vec3 uRot,uC0,uC1,uC2;
 out vec4 vC;out float vS;
 mat2 g(float t){float c=cos(t),s=sin(t);return mat2(c,s,-s,c);}
 float ola(vec2 p){return sin(p.x*1.7+uT*.8)*.07+sin(p.y*2.6-uT*1.05+p.x*.9)*.06+sin(p.x*4.3-p.y*3.1+uT*1.7)*.022;}
@@ -58,6 +58,17 @@ void main(){
   else if(w>.89)al*=.35+.65*sin(uT*(.5+r.x)+r.y*40.)*sin(uT*(.5+r.x)+r.y*40.);
   if(a.y<0.){float f=-p.y,k=.18+uAg*4.5;p.x+=(sin(f*34.+uT*1.7)*.016+sin(f*15.-uT*1.1)*.02)*k*smoothstep(0.,.25,f);p.xy+=(r.xy-.5)*uAg*vec2(.5,.16);al*=mix(.62,.34,uAg);}
  }
+ else if(uM==17){float L=floor(w);w=fract(w);
+  if(L<9.){float k=mod(L,3.),o=k<.5?uPu.x:k<1.5?uPu.y:uPu.z;
+   if(L<3.)al*=1.;
+   else if(L<6.){float t=o*1.9,l=p.x+.29;p.x=-.29+l*cos(t);p.z+=l*sin(t);al*=.92-.4*o;}
+   else{
+    if(k<.5){float c=floor(w*4.);w=fract(w*4.);w=mix(.95,.42,a.y);p=petalo(a.x,a.y,a.z,c,.5+.4*o);p.yz*=g(-.45);p=p*.33+vec3(0.,-.3,-.12);}
+    else if(k<1.5){float h=fract(a.y+uT*(.12+r.x*.1)),R=.17*sin(3.1416*pow(h,.5))*(1.-h*.5)*a.z;p=vec3(cos(a.x)*R+sin(h*4.6-uT*2.)*.035*h,-.6+h*.95,sin(a.x)*R-.12);w=clamp(1.-a.z*.5-h*.3,.5,1.);al*=pow(1.-h,.6)*smoothstep(0.,.08,h);}
+    else{float e=1.-a.x*a.x;p=vec3(a.x*.27,-.5+a.y*.95+sin(a.x*(5.+a.y*9.)+uT*(2.+a.y*3.))*.045*e*(.4+o),-.12+a.z);w=.25+a.y*.7;}
+    al*=.1+1.05*smoothstep(.03,.7,o);}
+   p.y*=mix(1.,1.35,uVer);p.x+=(k-1.)*mix(.95,.76,uVer);}
+  else{p.y=mod(p.y+uT*(.02+r.x*.04)+1.4,2.8)-1.4;p.x+=sin(uT*.3+r.y*6.)*.12;al*=.32;}}
  if(uDis>0.){float e=clamp(uDis*1.5-r.x*.5,0.,1.);e*=e;
   p+=uDir==0.?(r.xyz-.5)*vec3(3.4,2.6,2.)*e:vec3(uDir*(.5+r.y*2.6),(r.z-.4)*1.5+sin(r.y*9.+uT)*.2,(r.w-.5)*1.2)*e;al*=1.-e;}
  p+=(r.xyz-.5)*.012*sin(uT*1.3+r.w*40.);
@@ -65,6 +76,7 @@ void main(){
  float cara=1.;if(uM==4){vec3 q=p;q.yz*=g(uRot.x);cara=w>.9?smoothstep(-.35,.1,q.z)*(.35+1.4*pow(1.-abs(q.z),3.)):smoothstep(-.02,.3,q.z);}
  al*=cara;
  p.yz*=g(uRot.x);p*=uEsc;
+ p.x-=uEnt.y*uEnt.x*uEsc;p.z+=uEnt.x*3.75;
  /* el aliento: todas las partículas se juntan en una esfera viva */
  float q=smoothstep(r.x*.4,.6+r.x*.4,uV);
  vec3 n=normalize(r.yzw-.5+1e-4);float veta=sin(n.x*6.+sin(n.y*5.+uT)*1.4+n.z*4.-uT*1.3);float rad=.44+.05*veta+.34*pow(r.x,9.)-.3*step(.8,r.y)*r.x;
@@ -74,9 +86,9 @@ void main(){
  float z=3.6-p.z;if(z<.15){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;vC=vec4(0.);vS=0.;return;}
  vec2 s=p.xy*uEsc*0.+p.xy*2.75/z;
  s=vec2(s.x/uAsp,s.y)*min(1.,mix(1.,uAsp*1.35,uVer))+uOff;
- vec2 d=(s-uPtr)*vec2(uAsp,1.);s+=normalize(d+1e-5)/vec2(uAsp,1.)*exp(-dot(d,d)*14.)*.07*(1.-q)*(uM==7||uM==9||uM==11?0.:1.);
+ vec2 d=(s-uPtr)*vec2(uAsp,1.);s+=normalize(d+1e-5)/vec2(uAsp,1.)*exp(-dot(d,d)*14.)*.07*(1.-q)*(uM==7||uM==9||uM==11||uM==17?0.:1.);
  gl_Position=vec4(s,0.,1.);
- float tam=uTam*(1.+r.z*1.1)*3.6/z*(1.+q*.25);
+ float tam=uTam*(1.+r.z*1.1)*min(4.,3.6/z)*(1.+q*.25);
  gl_PointSize=max(1.,tam*uPx*(big>0.?7.:1.6));
  float lee=mix(smoothstep(-.42,.12,s.x),smoothstep(-.38,.12,s.y),uVer);
  al*=mix(.16,1.,uM>=15?1.:max(lee,q));

@@ -37,7 +37,7 @@ src/
   pages/         las direcciones del sitio
 ```
 
-**Para agregar una lectura** se copia `src/contenido/lecturas/_plantilla.md` con otro nombre, sin el guion bajo, y se completa. Aparece sola en la lista. **Para agregar una frase** se edita `src/contenido/frases.json`. **Para cambiar una pregunta**, `src/contenido/elementos.json`. No hace falta tocar el código.
+**Para agregar una lectura** se copia `src/contenido/lecturas/_plantilla.md` con otro nombre, sin el guion bajo, y se completa. Aparece sola en la lista. **Para agregar una práctica de respiración**, `src/contenido/practicas.json`: cada paso dice la palabra, la ayuda, los segundos y si el aire entra o sale. **Para agregar una frase** se edita `src/contenido/frases.json`. **Para cambiar una pregunta**, `src/contenido/elementos.json`. No hace falta tocar el código.
 
 ## Comandos
 

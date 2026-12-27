@@ -36,7 +36,10 @@ export const S={
  cual:0,
  vista:'portada',
  sigVista:null,
- lectura:''
+ lectura:'',
+ pu:[0,0,0],
+ ent:0,
+ entX:0
 };
 /* ---------- ESTADO ---------- */
 

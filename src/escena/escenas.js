@@ -24,9 +24,10 @@ export const ESCENAS=[
  E('musica','Música','Música para volver','',['#f6c64f','#ea9436'],'#2c0d18',['#3b0f1f','#8a1f2c','#fff4d2'],1,9,0,.12,.92,.5,.86,.8,.75),
  E('ayer','','','',['#dca58c','#f8dfc4'],'#4a2118',['#6b2f22','#9c4f33','#c97d4e'],1,15,0,.04,0,0,1.5,.95,.8),
  E('manana','','','',['#a9b6e6','#eee6f7'],'#2a2560',['#4b4fa8','#7a78c9','#ffffff'],1,15,0,.04,0,0,1.5,.95,.7),
- E('regalo','','','',['#a9e0ea','#ffe6cf'],'#2b2350',['#ffb42e','#f4577c','#7b57df'],1,16,0,.1,-.38,0,.84,.9,.72)
+ E('regalo','','','',['#a9e0ea','#ffe6cf'],'#2b2350',['#ffb42e','#f4577c','#7b57df'],1,16,0,.1,-.38,0,.84,.9,.72),
+ E('umbral','','','',['#a9e0ea','#ffe6cf'],'#2b2350',['#4a3aa8','#f4577c','#ffab2e'],1,17,0,.04,0,0,.93,.85,.72)
 ];
-export const AYER=16,MANANA=17,REGALO=18;
+export const AYER=16,MANANA=17,REGALO=18,UMB=19;
 /* portada: dispersión, reloj y apertura */
 export const FLOR=0,ULT=9,QUI=10,TIE=11,MUS=15;
 export const enFrases=i=>i>=TIE&&i<MUS, enViaje=i=>i>0&&i<=ULT;

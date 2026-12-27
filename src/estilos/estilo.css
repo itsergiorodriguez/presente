@@ -23,11 +23,25 @@ a{color:inherit;text-underline-offset:3px}
 
 /* las puertas: renglones grandes, separados por una línea */
 .lista-puertas{display:grid;margin-top:22px}
-.lista-puertas [data-ir]{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);align-items:baseline;gap:4px 16px;padding:13px 0;text-align:left;border-top:1.5px solid color-mix(in srgb,currentColor 28%,transparent)}
+.lista-puertas button{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);align-items:baseline;gap:4px 16px;padding:13px 0;text-align:left;border-top:1.5px solid color-mix(in srgb,currentColor 28%,transparent)}
 .lista-puertas b{font:600 clamp(25px,2.3vw,32px)/1.1 "Alegreya",Georgia,serif;transition:translate .35s}
 .lista-puertas span{font-size:17.5px;line-height:1.3}
-.lista-puertas [data-ir]:hover b{translate:8px 0}
-#abrir{justify-self:start;padding:0;margin-top:4px;font-size:16.5px;text-decoration:underline;text-underline-offset:4px}
+.lista-puertas button:hover b{translate:8px 0}
+
+/* las tres puertas: los botones van sobre las puertas dibujadas (ver apartados/umbral.js) */
+#umbral{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .5s}
+#umbral [data-puerta]{position:absolute;pointer-events:auto;padding:var(--alto,50vh) 0 0;display:grid;justify-items:center;align-content:start;gap:2px;border-radius:200px 200px 12px 12px;text-align:center}
+#umbral b{margin-top:12px;font:600 clamp(24px,2.7vw,38px)/1.1 "Alegreya",Georgia,serif;transition:translate .5s}
+#umbral span{font-size:17px;line-height:1.25}
+#umbral [data-puerta]:hover b,#umbral [data-puerta]:focus-visible b{translate:0 4px}
+#umbral .vista b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+#abrir{position:absolute;left:50%;bottom:8px;translate:-50% 0;pointer-events:auto;font-size:16px;font-weight:400}
+.entrando #umbral,.entrando #texto{opacity:0!important;pointer-events:none;transition:opacity .5s}
+.entrando #umbral *{pointer-events:none!important}
+#practicasLista button{grid-template-columns:minmax(0,15.5rem) minmax(0,1fr)}
+#ficha{margin-top:18px}
+#ficha blockquote{margin:0;font:italic 500 clamp(21px,1.9vw,26px)/1.3 "Alegreya",Georgia,serif;max-width:26em;text-wrap:balance}
+#texto #pFuente{font-size:16.5px;margin:.3em 0 .9em}#texto #pNota{font-size:16.5px;margin-bottom:16px}
 
 header{position:fixed;inset:0 0 auto;z-index:2;display:flex;align-items:center;padding:12px clamp(16px,4vw,48px);pointer-events:none}
 header>*{pointer-events:auto}
@@ -40,9 +54,10 @@ header button{padding:0 11px;font-size:17px;font-weight:500}
 #texto button,#texto a,#texto input,#texto label,.renglones{pointer-events:auto}
 #texto h1{font-family:"Alegreya",Georgia,serif;font-weight:560;font-size:clamp(30px,min(4.4vw,7.4vh),62px);line-height:1.06;letter-spacing:-.012em;margin:0 0 .4em;text-wrap:balance}
 #texto p{margin:0;max-width:44ch;text-wrap:pretty}
-#texto.inicio h1{font-size:clamp(50px,min(7.6vw,13vh),112px);line-height:.9;letter-spacing:-.028em;font-weight:640;margin-bottom:.24em}
-#texto.inicio p{font-size:1.14em}
-#texto.inicio,#texto:has(.lista-puertas:not([hidden])){bottom:clamp(40px,8vh,84px)}
+#texto.inicio{inset:clamp(64px,9.5vh,92px) 20px auto;width:auto;text-align:center}
+#texto.inicio h1{font-size:clamp(34px,min(4.6vw,7.6vh),64px);line-height:1.02;font-weight:600;margin-bottom:.16em}
+#texto.inicio p{max-width:none}
+#texto:has(.lista-puertas:not([hidden])){bottom:clamp(40px,8vh,84px)}
 #texto.frase h1{font-size:clamp(27px,min(3.3vw,5.8vh),47px);line-height:1.15;font-style:italic;font-weight:500}
 #texto.frase.pregunta h1{font-style:normal;font-weight:620;font-size:clamp(31px,min(4vw,7vh),60px);line-height:1.08}
 #texto>.fila,#cita,#disco,#estante,#final{margin-top:20px}
@@ -141,9 +156,11 @@ summary{cursor:pointer;font:600 23px "Alegreya",serif;padding:10px 0;min-height:
  #secc{order:9;width:100%;gap:18px}
  #secc button:first-child{margin-left:-6px}
  .lista-puertas{margin-top:14px}
- .lista-puertas [data-ir]{grid-template-columns:1fr;gap:1px;padding:9px 0 10px}
+ .lista-puertas button,#practicasLista button{grid-template-columns:1fr;gap:1px;padding:9px 0 10px}
  .lista-puertas b{font-size:25px}.lista-puertas span{font-size:16.5px}
- #texto.inicio,#texto:has(.lista-puertas:not([hidden])){bottom:14px}
+ #texto.inicio{inset:112px 20px auto;max-width:none}
+ #umbral b{font-size:clamp(17px,5.1vw,23px);margin-top:8px}#umbral span{display:none}
+ #texto:has(.lista-puertas:not([hidden])){bottom:14px}
  .conbarra #texto:has(.lista-puertas:not([hidden])){bottom:112px}
  #lectura{inset:104px 0 0;width:auto;padding:14px 20px 70px}
  .conbarra #lectura{padding-bottom:160px}
@@ -156,7 +173,7 @@ summary{cursor:pointer;font:600 23px "Alegreya",serif;padding:10px 0;min-height:
  #lago,#pie{left:20px;right:20px;bottom:24px}
  .conbarra #lago,.conbarra #pie{bottom:112px}
  #texto h1{font-size:clamp(29px,8.4vw,48px)}
- #texto.inicio h1{font-size:clamp(50px,15.5vw,104px)}
+ #texto.inicio h1{font-size:clamp(32px,9.4vw,46px)}
  #texto.frase h1{font-size:clamp(25px,6.9vw,38px)}
  #texto.frase.pregunta h1{font-size:clamp(30px,8.6vw,46px)}
  #barra{left:12px;right:12px;width:auto;bottom:12px}
@@ -169,10 +186,9 @@ summary{cursor:pointer;font:600 23px "Alegreya",serif;padding:10px 0;min-height:
 }
 @media (max-width:820px) and (max-height:760px){
  .conbarra .lista-puertas span{display:none}
- .conbarra .lista-puertas [data-ir]{padding:7px 0 9px}
- .conbarra #texto.inicio h1{font-size:46px}
- .conbarra #abrir{margin-top:0}
+ .conbarra .lista-puertas button{padding:7px 0 9px}
 }
+@media (max-width:820px){.conbarra #abrir{bottom:104px}}
 @media (max-height:700px){
  #soplo{width:64px;height:64px}
  body{font-size:16.5px}

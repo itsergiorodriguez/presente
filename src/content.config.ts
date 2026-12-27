@@ -14,7 +14,7 @@ export const collections = {
     schema: z.object({
       titulo: z.string().min(3).max(60), bajada: z.string().min(5).max(90),
       tema: z.enum(['ensenanzas', 'respiracion', 'energia']), elemento, orden: z.number(),
-      autor: z.string().optional(), fuente: z.string().min(4), enlace: z.string().url(),
+      autor: z.string().optional(), fuente: z.string().min(4), enlace: z.string().url().optional(),
       pregunta: z.string().refine((t) => t.includes('¿') && t.endsWith('?'), 'Tiene que ser una pregunta'),
     }),
   }),
@@ -28,6 +28,10 @@ export const collections = {
     id: z.string(), grupo: z.enum(['piano', 'cuerdas', 'orquesta', 'oriente']), titulo: z.string(), autor: z.string(),
     interprete: z.string().min(3), segundos: z.number().positive(), licencia: z.string().min(3),
     archivo: z.string().url(), src: z.string(), ganancia: z.number().min(0.1).max(3),
+  })),
+  practicas: coleccion('practicas', z.object({
+    id: z.string(), nombre: z.string(), resumen: z.string(), como: z.string(), cita: z.string(), autor: z.string(), fuente: z.string().min(4), nota: z.string().optional(),
+    vueltas: z.number().int().positive(), pasos: z.array(z.object({ palabra: z.string(), apoyo: z.string(), segundos: z.number().min(2).max(12), aire: z.enum(['entra', 'sale']) })).min(2),
   })),
   viaje: coleccion('viaje', z.object({ id: z.string(), nombre: z.string(), titulo: z.string(), texto: z.string() })),
   quietud: coleccion('quietud', z.object({ id: z.string(), titulo: z.string(), texto: z.string(), silencio: z.number().optional() })),
