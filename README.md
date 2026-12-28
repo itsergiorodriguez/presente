@@ -6,9 +6,20 @@
 **Hoy es un regalo. Por eso se llama presente.**
 
 Una página para respirar, reflexionar y volver a uno mismo.
+
+[**Entrar a Presente →**](https://presente.it-sergiorodriguez.workers.dev/)
+
 </div>
 
-![Presente](public/compartir.jpg)
+[![Portada de Presente](public/compartir.jpg)](https://presente.it-sergiorodriguez.workers.dev/)
+
+## La experiencia
+
+Una flor de partículas se abre con la respiración. Desde ahí se puede recorrer el viaje del aire por el cuerpo, leer frases con su fuente, escuchar música y hacer un momento de quietud.
+
+- **Contenido cuidado:** ninguna frase se publica sin su fuente.
+- **Música real:** grabaciones de licencia libre, con créditos a sus intérpretes.
+- **Motor visual propio:** escenas en WebGL2, sin librerías 3D.
 
 ## Tecnología
 
@@ -53,7 +64,8 @@ Necesita Node 22.23.4 o superior.
 
 - Comando de compilación: `npm run build`
 - Comando de publicación: `npx wrangler deploy`
-- Dominio: `presente.smr-dev.com.ar`
+- Dirección actual: https://presente.it-sergiorodriguez.workers.dev/
+- Dominio previsto: `presente.smr-dev.com.ar`
 
 Después de conectarlo, cada `git push` publica solo.
 
@@ -63,4 +75,6 @@ Los intérpretes y las licencias están en `src/contenido/musica.json` y en **Cr
 
 ---
 
-Hecho por [Sergio M. Rodríguez](https://smr-dev.com.ar), desarrollo web.
+<div align="center">
+<sub>Diseño y desarrollo: <a href="https://smr-dev.com.ar">Sergio M. Rodríguez</a> · Villa Mercedes, San Luis</sub>
+</div>
